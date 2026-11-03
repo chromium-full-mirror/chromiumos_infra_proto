@@ -36017,6 +36017,22 @@
                 {
                   "name": "CANCEL_FAILED",
                   "number": 9
+                },
+                {
+                  "name": "QUEUED",
+                  "number": 10
+                },
+                {
+                  "name": "RUNNING",
+                  "number": 11
+                },
+                {
+                  "name": "BLOCKED",
+                  "number": 12
+                },
+                {
+                  "name": "INVESTIGATING",
+                  "number": 13
                 }
               ]
             },
@@ -36137,6 +36153,13 @@
               "number": 13,
               "type": "TYPE_MESSAGE",
               "typeName": ".satlabrpcserver.TestEffort.FirmwareConfig"
+            },
+            {
+              "jsonName": "statusMessage",
+              "label": "LABEL_OPTIONAL",
+              "name": "status_message",
+              "number": 14,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "TestEffort",
