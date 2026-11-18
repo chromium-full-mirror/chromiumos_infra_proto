@@ -12786,6 +12786,14 @@
               "name": "skip_test_enumeration",
               "number": 19,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "resetTests",
+              "label": "LABEL_REPEATED",
+              "name": "reset_tests",
+              "number": 20,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".auto_qual.ModelTestEffortConfig.ResetTest"
             }
           ],
           "name": "ModelTestEffortConfig",
@@ -12927,6 +12935,26 @@
                 }
               ],
               "name": "EntryPointSource"
+            },
+            {
+              "field": [
+                {
+                  "jsonName": "test",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "test",
+                  "number": 1,
+                  "type": "TYPE_STRING"
+                },
+                {
+                  "jsonName": "resetTime",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "reset_time",
+                  "number": 2,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.protobuf.Timestamp"
+                }
+              ],
+              "name": "ResetTest"
             }
           ]
         },

@@ -79,6 +79,11 @@ message ModelTestEffortConfig {
     string source = 3;
   }
 
+  message ResetTest {
+    string test = 1;
+    google.protobuf.Timestamp reset_time = 2;
+  }
+
   // Test Effort ID
   string id = 1;
 
@@ -133,6 +138,9 @@ message ModelTestEffortConfig {
   // If true, skip scheduling pre-execution test enumeration
   // (--collect-tests-only) runs for all test plans in this test effort.
   bool skip_test_enumeration = 19;
+
+  // List of tests that should have their verdicts reset.
+  repeated ResetTest reset_tests = 20;
 }
 
 message ModelTestEffortConfigs {
