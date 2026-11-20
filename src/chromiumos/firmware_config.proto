@@ -37,6 +37,9 @@ message FirmwareArchive {
 
   // SHA256 hash of the firmware archive.
   string sha256 = 2;
+
+  // Optional target variant name (e.g. "bloonchipper" or "buccaneer").
+  string variant = 3;
 }
 
 message CbfsTargetFirmwareArchive {
@@ -64,6 +67,7 @@ message FirmwareVersionInfo {
     FirmwareTargetArchive fpmcu = 3;
     FirmwareTargetArchive ish = 4;
     FirmwareTargetArchive pdc = 5;
+    FirmwareTargetArchive shellball = 6;
   }
 }
 

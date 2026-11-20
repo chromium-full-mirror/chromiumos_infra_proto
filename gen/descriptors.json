@@ -23416,6 +23416,13 @@
               "name": "sha256",
               "number": 2,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "variant",
+              "label": "LABEL_OPTIONAL",
+              "name": "variant",
+              "number": 3,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "FirmwareArchive"
@@ -23518,6 +23525,15 @@
               "label": "LABEL_OPTIONAL",
               "name": "pdc",
               "number": 5,
+              "oneofIndex": 0,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.FirmwareTargetArchive"
+            },
+            {
+              "jsonName": "shellball",
+              "label": "LABEL_OPTIONAL",
+              "name": "shellball",
+              "number": 6,
               "oneofIndex": 0,
               "type": "TYPE_MESSAGE",
               "typeName": ".chromiumos.FirmwareTargetArchive"
