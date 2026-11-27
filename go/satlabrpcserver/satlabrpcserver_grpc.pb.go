@@ -51,6 +51,7 @@ type SatlabRpcServiceClient interface {
 	RunAndroidLabqual(ctx context.Context, in *RunAndroidLabqualRequest, opts ...grpc.CallOption) (*RunAndroidLabqualResponse, error)
 	ListDrive(ctx context.Context, in *ListDriveRequest, opts ...grpc.CallOption) (*ListDriveResponse, error)
 	GetXtsPins(ctx context.Context, in *GetXtsPinsRequest, opts ...grpc.CallOption) (*GetXtsPinsResponse, error)
+	PrefetchArtifacts(ctx context.Context, in *PrefetchArtifactsRequest, opts ...grpc.CallOption) (SatlabRpcService_PrefetchArtifactsClient, error)
 	// Autoqual
 	ListTestEfforts(ctx context.Context, in *ListTestEffortsRequest, opts ...grpc.CallOption) (*ListTestEffortsResponse, error)
 	CancelTestEffort(ctx context.Context, in *CancelTestEffortRequest, opts ...grpc.CallOption) (*CancelTestEffortResponse, error)
@@ -345,6 +346,38 @@ func (c *satlabRpcServiceClient) GetXtsPins(ctx context.Context, in *GetXtsPinsR
 	return out, nil
 }
 
+func (c *satlabRpcServiceClient) PrefetchArtifacts(ctx context.Context, in *PrefetchArtifactsRequest, opts ...grpc.CallOption) (SatlabRpcService_PrefetchArtifactsClient, error) {
+	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[0], "/satlabrpcserver.SatlabRpcService/PrefetchArtifacts", opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &satlabRpcServicePrefetchArtifactsClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type SatlabRpcService_PrefetchArtifactsClient interface {
+	Recv() (*PrefetchArtifactsResponse, error)
+	grpc.ClientStream
+}
+
+type satlabRpcServicePrefetchArtifactsClient struct {
+	grpc.ClientStream
+}
+
+func (x *satlabRpcServicePrefetchArtifactsClient) Recv() (*PrefetchArtifactsResponse, error) {
+	m := new(PrefetchArtifactsResponse)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
 func (c *satlabRpcServiceClient) ListTestEfforts(ctx context.Context, in *ListTestEffortsRequest, opts ...grpc.CallOption) (*ListTestEffortsResponse, error) {
 	out := new(ListTestEffortsResponse)
 	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/ListTestEfforts", in, out, opts...)
@@ -481,7 +514,7 @@ func (c *satlabRpcServiceClient) RepairDuts(ctx context.Context, in *RepairDutsR
 }
 
 func (c *satlabRpcServiceClient) OpenCCD(ctx context.Context, in *OpenCCDRequest, opts ...grpc.CallOption) (SatlabRpcService_OpenCCDClient, error) {
-	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[0], "/satlabrpcserver.SatlabRpcService/OpenCCD", opts...)
+	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[1], "/satlabrpcserver.SatlabRpcService/OpenCCD", opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -702,7 +735,7 @@ func (c *satlabRpcServiceClient) UploadLog(ctx context.Context, in *UploadLogReq
 }
 
 func (c *satlabRpcServiceClient) DownloadLog(ctx context.Context, in *DownloadLogRequest, opts ...grpc.CallOption) (SatlabRpcService_DownloadLogClient, error) {
-	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[1], "/satlabrpcserver.SatlabRpcService/DownloadLog", opts...)
+	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[2], "/satlabrpcserver.SatlabRpcService/DownloadLog", opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -854,6 +887,7 @@ type SatlabRpcServiceServer interface {
 	RunAndroidLabqual(context.Context, *RunAndroidLabqualRequest) (*RunAndroidLabqualResponse, error)
 	ListDrive(context.Context, *ListDriveRequest) (*ListDriveResponse, error)
 	GetXtsPins(context.Context, *GetXtsPinsRequest) (*GetXtsPinsResponse, error)
+	PrefetchArtifacts(*PrefetchArtifactsRequest, SatlabRpcService_PrefetchArtifactsServer) error
 	// Autoqual
 	ListTestEfforts(context.Context, *ListTestEffortsRequest) (*ListTestEffortsResponse, error)
 	CancelTestEffort(context.Context, *CancelTestEffortRequest) (*CancelTestEffortResponse, error)
@@ -994,6 +1028,9 @@ func (UnimplementedSatlabRpcServiceServer) ListDrive(context.Context, *ListDrive
 }
 func (UnimplementedSatlabRpcServiceServer) GetXtsPins(context.Context, *GetXtsPinsRequest) (*GetXtsPinsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetXtsPins not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) PrefetchArtifacts(*PrefetchArtifactsRequest, SatlabRpcService_PrefetchArtifactsServer) error {
+	return status.Errorf(codes.Unimplemented, "method PrefetchArtifacts not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) ListTestEfforts(context.Context, *ListTestEffortsRequest) (*ListTestEffortsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTestEfforts not implemented")
@@ -1600,6 +1637,27 @@ func _SatlabRpcService_GetXtsPins_Handler(srv interface{}, ctx context.Context, 
 		return srv.(SatlabRpcServiceServer).GetXtsPins(ctx, req.(*GetXtsPinsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_PrefetchArtifacts_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(PrefetchArtifactsRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(SatlabRpcServiceServer).PrefetchArtifacts(m, &satlabRpcServicePrefetchArtifactsServer{stream})
+}
+
+type SatlabRpcService_PrefetchArtifactsServer interface {
+	Send(*PrefetchArtifactsResponse) error
+	grpc.ServerStream
+}
+
+type satlabRpcServicePrefetchArtifactsServer struct {
+	grpc.ServerStream
+}
+
+func (x *satlabRpcServicePrefetchArtifactsServer) Send(m *PrefetchArtifactsResponse) error {
+	return x.ServerStream.SendMsg(m)
 }
 
 func _SatlabRpcService_ListTestEfforts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2765,6 +2823,11 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "PrefetchArtifacts",
+			Handler:       _SatlabRpcService_PrefetchArtifacts_Handler,
+			ServerStreams: true,
+		},
 		{
 			StreamName:    "OpenCCD",
 			Handler:       _SatlabRpcService_OpenCCD_Handler,

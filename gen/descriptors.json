@@ -36867,6 +36867,174 @@
             }
           ],
           "name": "TaskBuildLinkResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "build",
+              "label": "LABEL_OPTIONAL",
+              "name": "build",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "target",
+              "label": "LABEL_OPTIONAL",
+              "name": "target",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "useSignedImage",
+              "label": "LABEL_OPTIONAL",
+              "name": "use_signed_image",
+              "number": 3,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "useFastboot",
+              "label": "LABEL_OPTIONAL",
+              "name": "use_fastboot",
+              "number": 4,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "testBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_build",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_target",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testType",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_type",
+              "number": 7,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testplan",
+              "label": "LABEL_OPTIONAL",
+              "name": "testplan",
+              "number": 8,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "tagIncludes",
+              "label": "LABEL_REPEATED",
+              "name": "tag_includes",
+              "number": 9,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testNameIncludes",
+              "label": "LABEL_REPEATED",
+              "name": "test_name_includes",
+              "number": 10,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "PrefetchArtifactsRequest"
+        },
+        {
+          "enumType": [
+            {
+              "name": "Stage",
+              "value": [
+                {
+                  "name": "STAGE_UNSPECIFIED",
+                  "number": 0
+                },
+                {
+                  "name": "RESOLVING",
+                  "number": 1
+                },
+                {
+                  "name": "CACHING",
+                  "number": 2
+                },
+                {
+                  "name": "VERIFYING",
+                  "number": 3
+                },
+                {
+                  "name": "ALREADY_CACHED",
+                  "number": 4
+                },
+                {
+                  "name": "COMPLETED",
+                  "number": 5
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "jsonName": "fileName",
+              "label": "LABEL_OPTIONAL",
+              "name": "file_name",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "stage",
+              "label": "LABEL_OPTIONAL",
+              "name": "stage",
+              "number": 2,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.PrefetchArtifactsResponse.Stage"
+            },
+            {
+              "jsonName": "percent",
+              "label": "LABEL_OPTIONAL",
+              "name": "percent",
+              "number": 3,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "bytesDone",
+              "label": "LABEL_OPTIONAL",
+              "name": "bytes_done",
+              "number": 4,
+              "type": "TYPE_INT64"
+            },
+            {
+              "jsonName": "bytesTotal",
+              "label": "LABEL_OPTIONAL",
+              "name": "bytes_total",
+              "number": 5,
+              "type": "TYPE_INT64"
+            },
+            {
+              "jsonName": "message",
+              "label": "LABEL_OPTIONAL",
+              "name": "message",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "artifactIndex",
+              "label": "LABEL_OPTIONAL",
+              "name": "artifact_index",
+              "number": 7,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "artifactCount",
+              "label": "LABEL_OPTIONAL",
+              "name": "artifact_count",
+              "number": 8,
+              "type": "TYPE_INT32"
+            }
+          ],
+          "name": "PrefetchArtifactsResponse"
         }
       ],
       "name": "satlabrpcserver/satlabrpcserver.proto",
@@ -37001,6 +37169,12 @@
               "inputType": ".satlabrpcserver.GetXtsPinsRequest",
               "name": "GetXtsPins",
               "outputType": ".satlabrpcserver.GetXtsPinsResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.PrefetchArtifactsRequest",
+              "name": "PrefetchArtifacts",
+              "outputType": ".satlabrpcserver.PrefetchArtifactsResponse",
+              "serverStreaming": true
             },
             {
               "inputType": ".satlabrpcserver.ListTestEffortsRequest",
