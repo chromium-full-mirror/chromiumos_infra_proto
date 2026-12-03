@@ -189,6 +189,9 @@ message CreateKeysHsmRequest {
   // Path to a working directory for intermediate key generation artifacts and
   // Cloud KMS export.
   string work_dir = 6;
+
+  // GCP project.
+  string project = 7;
 }
 
 message CreateKeysHsmResponse { RequestStatus request_status = 1; }
@@ -210,6 +213,9 @@ message FinalizeKeysHsmRequest {
 
   // Path to a working directory holding inbox/ and outbox/ quorum artifacts.
   string work_dir = 5;
+
+  // GCP project.
+  string project = 6;
 }
 
 message FinalizeKeysHsmResponse { RequestStatus request_status = 1; }

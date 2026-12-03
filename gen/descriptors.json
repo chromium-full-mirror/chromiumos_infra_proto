@@ -20091,6 +20091,13 @@
               "name": "work_dir",
               "number": 6,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "project",
+              "label": "LABEL_OPTIONAL",
+              "name": "project",
+              "number": 7,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "CreateKeysHsmRequest",
@@ -20153,6 +20160,13 @@
               "label": "LABEL_OPTIONAL",
               "name": "work_dir",
               "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "project",
+              "label": "LABEL_OPTIONAL",
+              "name": "project",
+              "number": 6,
               "type": "TYPE_STRING"
             }
           ],
