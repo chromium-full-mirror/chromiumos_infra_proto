@@ -32719,6 +32719,20 @@
               "oneofIndex": 0,
               "proto3Optional": true,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "maxRetries",
+              "label": "LABEL_OPTIONAL",
+              "name": "max_retries",
+              "number": 22,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "retryFailureType",
+              "label": "LABEL_OPTIONAL",
+              "name": "retry_failure_type",
+              "number": 23,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "RunSuiteRequest",
@@ -33250,6 +33264,20 @@
               "name": "upload_to_cpcon",
               "number": 11,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "maxRetries",
+              "label": "LABEL_OPTIONAL",
+              "name": "max_retries",
+              "number": 12,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "retryFailureType",
+              "label": "LABEL_OPTIONAL",
+              "name": "retry_failure_type",
+              "number": 13,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "RunTestRequest"
@@ -33800,6 +33828,20 @@
               "name": "max_shard",
               "number": 13,
               "type": "TYPE_INT64"
+            },
+            {
+              "jsonName": "maxRetries",
+              "label": "LABEL_OPTIONAL",
+              "name": "max_retries",
+              "number": 14,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "retryFailureType",
+              "label": "LABEL_OPTIONAL",
+              "name": "retry_failure_type",
+              "number": 15,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "RunTestPlanRequest"
@@ -34736,6 +34778,20 @@
               "oneofIndex": 0,
               "proto3Optional": true,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "maxRetries",
+              "label": "LABEL_OPTIONAL",
+              "name": "max_retries",
+              "number": 12,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "retryFailureType",
+              "label": "LABEL_OPTIONAL",
+              "name": "retry_failure_type",
+              "number": 13,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "AdvancedSettings",
