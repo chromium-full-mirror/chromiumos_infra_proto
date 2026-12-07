@@ -12248,6 +12248,13 @@
               "name": "build_id",
               "number": 5,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "buildTargetOverride",
+              "label": "LABEL_OPTIONAL",
+              "name": "build_target_override",
+              "number": 6,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "AndroidBuildTarget"

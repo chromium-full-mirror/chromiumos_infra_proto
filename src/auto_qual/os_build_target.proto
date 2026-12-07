@@ -71,6 +71,17 @@ message AndroidBuildTarget {
   //
   // This is the specific Build ID targeted to test against.
   string build_id = 5;
+
+  // Directly specifies the full Android build target name (e.g.
+  // "brya-trunk_staging-userdebug" or
+  // "desktop_test_suites_x86_64-trunk_staging").
+  //
+  // The value is used verbatim (`{board}`/`{model}` placeholders are not
+  // expanded). When set, overrides only the target-name fields
+  // (product_name, release_configuration, and build_variant) and bypasses
+  // dynamic model/board target resolution; busytown_branch_name and
+  // build_id still apply.
+  string build_target_override = 6;
 }
 
 message ChromeosBuildTarget {
