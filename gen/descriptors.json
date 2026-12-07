@@ -37128,6 +37128,481 @@
             }
           ],
           "name": "PrefetchArtifactsResponse"
+        },
+        {
+          "name": "DetectDogfoodDutsRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "servoSerial",
+              "label": "LABEL_OPTIONAL",
+              "name": "servo_serial",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "deviceType",
+              "label": "LABEL_OPTIONAL",
+              "name": "device_type",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "hasGscSibling",
+              "label": "LABEL_OPTIONAL",
+              "name": "has_gsc_sibling",
+              "number": 3,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "ipAddress",
+              "label": "LABEL_OPTIONAL",
+              "name": "ip_address",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "macAddress",
+              "label": "LABEL_OPTIONAL",
+              "name": "mac_address",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "board",
+              "label": "LABEL_OPTIONAL",
+              "name": "board",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "model",
+              "label": "LABEL_OPTIONAL",
+              "name": "model",
+              "number": 7,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "discoverySource",
+              "label": "LABEL_OPTIONAL",
+              "name": "discovery_source",
+              "number": 8,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "hint",
+              "label": "LABEL_OPTIONAL",
+              "name": "hint",
+              "number": 9,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "DogfoodDutCandidate"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "duts",
+              "label": "LABEL_REPEATED",
+              "name": "duts",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.DogfoodDutCandidate"
+            }
+          ],
+          "name": "DetectDogfoodDutsResponse"
+        },
+        {
+          "name": "ListDogfoodAndroidBranchesRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "milestone",
+              "label": "LABEL_OPTIONAL",
+              "name": "milestone",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "branch",
+              "label": "LABEL_OPTIONAL",
+              "name": "branch",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "supportsSignedUser",
+              "label": "LABEL_OPTIONAL",
+              "name": "supports_signed_user",
+              "number": 3,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "DogfoodAndroidBranch"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "branches",
+              "label": "LABEL_REPEATED",
+              "name": "branches",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.DogfoodAndroidBranch"
+            },
+            {
+              "jsonName": "source",
+              "label": "LABEL_OPTIONAL",
+              "name": "source",
+              "number": 2,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "ListDogfoodAndroidBranchesResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "board",
+              "label": "LABEL_OPTIONAL",
+              "name": "board",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "model",
+              "label": "LABEL_OPTIONAL",
+              "name": "model",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "channel",
+              "label": "LABEL_OPTIONAL",
+              "name": "channel",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "chromeosVersion",
+              "label": "LABEL_OPTIONAL",
+              "name": "chromeos_version",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "osType",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_type",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "androidBranch",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_branch",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "androidImageType",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_image_type",
+              "number": 7,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "DogfoodRecoveryImageRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "chromeosVersion",
+              "label": "LABEL_OPTIONAL",
+              "name": "chromeos_version",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "imageGcsPath",
+              "label": "LABEL_OPTIONAL",
+              "name": "image_gcs_path",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "devserverUrl",
+              "label": "LABEL_OPTIONAL",
+              "name": "devserver_url",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "goldeneyeUrl",
+              "label": "LABEL_OPTIONAL",
+              "name": "goldeneye_url",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "gcsBrowserUrl",
+              "label": "LABEL_OPTIONAL",
+              "name": "gcs_browser_url",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "androidBranch",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_branch",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "androidTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_target",
+              "number": 7,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "source",
+              "label": "LABEL_OPTIONAL",
+              "name": "source",
+              "number": 8,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "DogfoodRecoveryImageResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "servoSerial",
+              "label": "LABEL_OPTIONAL",
+              "name": "servo_serial",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "hostname",
+              "label": "LABEL_OPTIONAL",
+              "name": "hostname",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "board",
+              "label": "LABEL_OPTIONAL",
+              "name": "board",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "model",
+              "label": "LABEL_OPTIONAL",
+              "name": "model",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "ipAddress",
+              "label": "LABEL_OPTIONAL",
+              "name": "ip_address",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "macAddress",
+              "label": "LABEL_OPTIONAL",
+              "name": "mac_address",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "image",
+              "label": "LABEL_OPTIONAL",
+              "name": "image",
+              "number": 7,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "waitMinutes",
+              "label": "LABEL_OPTIONAL",
+              "name": "wait_minutes",
+              "number": 8,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "osType",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_type",
+              "number": 9,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "androidImageType",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_image_type",
+              "number": 10,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "PrepareDutForDogfoodRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "message",
+              "label": "LABEL_OPTIONAL",
+              "name": "message",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "stage",
+              "label": "LABEL_OPTIONAL",
+              "name": "stage",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "stageStatus",
+              "label": "LABEL_OPTIONAL",
+              "name": "stage_status",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "done",
+              "label": "LABEL_OPTIONAL",
+              "name": "done",
+              "number": 4,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "success",
+              "label": "LABEL_OPTIONAL",
+              "name": "success",
+              "number": 5,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "ipAddress",
+              "label": "LABEL_OPTIONAL",
+              "name": "ip_address",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "awaitingUserConfirmation",
+              "label": "LABEL_OPTIONAL",
+              "name": "awaiting_user_confirmation",
+              "number": 7,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "PrepareDutForDogfoodResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "image",
+              "label": "LABEL_OPTIONAL",
+              "name": "image",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "startIfMissing",
+              "label": "LABEL_OPTIONAL",
+              "name": "start_if_missing",
+              "number": 2,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "PrefetchDogfoodImageRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "status",
+              "label": "LABEL_OPTIONAL",
+              "name": "status",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "bytesDownloaded",
+              "label": "LABEL_OPTIONAL",
+              "name": "bytes_downloaded",
+              "number": 2,
+              "type": "TYPE_INT64"
+            },
+            {
+              "jsonName": "totalBytes",
+              "label": "LABEL_OPTIONAL",
+              "name": "total_bytes",
+              "number": 3,
+              "type": "TYPE_INT64"
+            },
+            {
+              "jsonName": "error",
+              "label": "LABEL_OPTIONAL",
+              "name": "error",
+              "number": 4,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "PrefetchDogfoodImageResponse"
+        },
+        {
+          "name": "FeatureFlagsRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "chromestopFeatures",
+              "label": "LABEL_OPTIONAL",
+              "name": "chromestop_features",
+              "number": 1,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "chromestopFeaturesAvailable",
+              "label": "LABEL_OPTIONAL",
+              "name": "chromestop_features_available",
+              "number": 2,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "FeatureFlagsResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "chromestopFeatures",
+              "label": "LABEL_OPTIONAL",
+              "name": "chromestop_features",
+              "number": 1,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "SetFeatureFlagsRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "chromestopFeatures",
+              "label": "LABEL_OPTIONAL",
+              "name": "chromestop_features",
+              "number": 1,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "SetFeatureFlagsResponse"
         }
       ],
       "name": "satlabrpcserver/satlabrpcserver.proto",
@@ -37386,6 +37861,32 @@
               "outputType": ".satlabrpcserver.EnrollDutFromWizardResponse"
             },
             {
+              "inputType": ".satlabrpcserver.DetectDogfoodDutsRequest",
+              "name": "DetectDogfoodDuts",
+              "outputType": ".satlabrpcserver.DetectDogfoodDutsResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.ListDogfoodAndroidBranchesRequest",
+              "name": "ListDogfoodAndroidBranches",
+              "outputType": ".satlabrpcserver.ListDogfoodAndroidBranchesResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.DogfoodRecoveryImageRequest",
+              "name": "DogfoodRecoveryImage",
+              "outputType": ".satlabrpcserver.DogfoodRecoveryImageResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.PrepareDutForDogfoodRequest",
+              "name": "PrepareDutForDogfood",
+              "outputType": ".satlabrpcserver.PrepareDutForDogfoodResponse",
+              "serverStreaming": true
+            },
+            {
+              "inputType": ".satlabrpcserver.PrefetchDogfoodImageRequest",
+              "name": "PrefetchDogfoodImage",
+              "outputType": ".satlabrpcserver.PrefetchDogfoodImageResponse"
+            },
+            {
               "inputType": ".satlabrpcserver.GetDutDetailRequest",
               "name": "GetDutDetail",
               "outputType": ".satlabrpcserver.GetDutDetailResponse"
@@ -37444,6 +37945,16 @@
               "inputType": ".satlabrpcserver.SetDutWifiInfoRequest",
               "name": "SetDutWifiInfo",
               "outputType": ".satlabrpcserver.SetDutWifiInfoResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.FeatureFlagsRequest",
+              "name": "FeatureFlags",
+              "outputType": ".satlabrpcserver.FeatureFlagsResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.SetFeatureFlagsRequest",
+              "name": "SetFeatureFlags",
+              "outputType": ".satlabrpcserver.SetFeatureFlagsResponse"
             },
             {
               "inputType": ".satlabrpcserver.RebootRequest",

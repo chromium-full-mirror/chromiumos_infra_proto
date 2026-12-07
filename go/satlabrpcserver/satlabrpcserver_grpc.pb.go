@@ -78,6 +78,11 @@ type SatlabRpcServiceClient interface {
 	GetUnassignedServos(ctx context.Context, in *GetUnassignedServosRequest, opts ...grpc.CallOption) (*GetUnassignedServosResponse, error)
 	CheckDutReadiness(ctx context.Context, in *CheckDutReadinessRequest, opts ...grpc.CallOption) (*CheckDutReadinessResponse, error)
 	EnrollDutFromWizard(ctx context.Context, in *EnrollDutFromWizardRequest, opts ...grpc.CallOption) (*EnrollDutFromWizardResponse, error)
+	DetectDogfoodDuts(ctx context.Context, in *DetectDogfoodDutsRequest, opts ...grpc.CallOption) (*DetectDogfoodDutsResponse, error)
+	ListDogfoodAndroidBranches(ctx context.Context, in *ListDogfoodAndroidBranchesRequest, opts ...grpc.CallOption) (*ListDogfoodAndroidBranchesResponse, error)
+	DogfoodRecoveryImage(ctx context.Context, in *DogfoodRecoveryImageRequest, opts ...grpc.CallOption) (*DogfoodRecoveryImageResponse, error)
+	PrepareDutForDogfood(ctx context.Context, in *PrepareDutForDogfoodRequest, opts ...grpc.CallOption) (SatlabRpcService_PrepareDutForDogfoodClient, error)
+	PrefetchDogfoodImage(ctx context.Context, in *PrefetchDogfoodImageRequest, opts ...grpc.CallOption) (*PrefetchDogfoodImageResponse, error)
 	// get DUTs information
 	GetDutDetail(ctx context.Context, in *GetDutDetailRequest, opts ...grpc.CallOption) (*GetDutDetailResponse, error)
 	ListDutTasks(ctx context.Context, in *ListDutTasksRequest, opts ...grpc.CallOption) (*ListDutTasksResponse, error)
@@ -92,6 +97,8 @@ type SatlabRpcServiceClient interface {
 	PollDeviceAuth(ctx context.Context, in *PollDeviceAuthRequest, opts ...grpc.CallOption) (*PollDeviceAuthResponse, error)
 	DutWifiInfo(ctx context.Context, in *DutWifiInfoRequest, opts ...grpc.CallOption) (*DutWifiInfoResponse, error)
 	SetDutWifiInfo(ctx context.Context, in *SetDutWifiInfoRequest, opts ...grpc.CallOption) (*SetDutWifiInfoResponse, error)
+	FeatureFlags(ctx context.Context, in *FeatureFlagsRequest, opts ...grpc.CallOption) (*FeatureFlagsResponse, error)
+	SetFeatureFlags(ctx context.Context, in *SetFeatureFlagsRequest, opts ...grpc.CallOption) (*SetFeatureFlagsResponse, error)
 	// system
 	Reboot(ctx context.Context, in *RebootRequest, opts ...grpc.CallOption) (*RebootResponse, error)
 	UploadLog(ctx context.Context, in *UploadLogRequest, opts ...grpc.CallOption) (*UploadLogResponse, error)
@@ -608,6 +615,74 @@ func (c *satlabRpcServiceClient) EnrollDutFromWizard(ctx context.Context, in *En
 	return out, nil
 }
 
+func (c *satlabRpcServiceClient) DetectDogfoodDuts(ctx context.Context, in *DetectDogfoodDutsRequest, opts ...grpc.CallOption) (*DetectDogfoodDutsResponse, error) {
+	out := new(DetectDogfoodDutsResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/DetectDogfoodDuts", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) ListDogfoodAndroidBranches(ctx context.Context, in *ListDogfoodAndroidBranchesRequest, opts ...grpc.CallOption) (*ListDogfoodAndroidBranchesResponse, error) {
+	out := new(ListDogfoodAndroidBranchesResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/ListDogfoodAndroidBranches", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) DogfoodRecoveryImage(ctx context.Context, in *DogfoodRecoveryImageRequest, opts ...grpc.CallOption) (*DogfoodRecoveryImageResponse, error) {
+	out := new(DogfoodRecoveryImageResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/DogfoodRecoveryImage", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) PrepareDutForDogfood(ctx context.Context, in *PrepareDutForDogfoodRequest, opts ...grpc.CallOption) (SatlabRpcService_PrepareDutForDogfoodClient, error) {
+	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[2], "/satlabrpcserver.SatlabRpcService/PrepareDutForDogfood", opts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &satlabRpcServicePrepareDutForDogfoodClient{stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+type SatlabRpcService_PrepareDutForDogfoodClient interface {
+	Recv() (*PrepareDutForDogfoodResponse, error)
+	grpc.ClientStream
+}
+
+type satlabRpcServicePrepareDutForDogfoodClient struct {
+	grpc.ClientStream
+}
+
+func (x *satlabRpcServicePrepareDutForDogfoodClient) Recv() (*PrepareDutForDogfoodResponse, error) {
+	m := new(PrepareDutForDogfoodResponse)
+	if err := x.ClientStream.RecvMsg(m); err != nil {
+		return nil, err
+	}
+	return m, nil
+}
+
+func (c *satlabRpcServiceClient) PrefetchDogfoodImage(ctx context.Context, in *PrefetchDogfoodImageRequest, opts ...grpc.CallOption) (*PrefetchDogfoodImageResponse, error) {
+	out := new(PrefetchDogfoodImageResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/PrefetchDogfoodImage", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *satlabRpcServiceClient) GetDutDetail(ctx context.Context, in *GetDutDetailRequest, opts ...grpc.CallOption) (*GetDutDetailResponse, error) {
 	out := new(GetDutDetailResponse)
 	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/GetDutDetail", in, out, opts...)
@@ -716,6 +791,24 @@ func (c *satlabRpcServiceClient) SetDutWifiInfo(ctx context.Context, in *SetDutW
 	return out, nil
 }
 
+func (c *satlabRpcServiceClient) FeatureFlags(ctx context.Context, in *FeatureFlagsRequest, opts ...grpc.CallOption) (*FeatureFlagsResponse, error) {
+	out := new(FeatureFlagsResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/FeatureFlags", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) SetFeatureFlags(ctx context.Context, in *SetFeatureFlagsRequest, opts ...grpc.CallOption) (*SetFeatureFlagsResponse, error) {
+	out := new(SetFeatureFlagsResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/SetFeatureFlags", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *satlabRpcServiceClient) Reboot(ctx context.Context, in *RebootRequest, opts ...grpc.CallOption) (*RebootResponse, error) {
 	out := new(RebootResponse)
 	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/Reboot", in, out, opts...)
@@ -735,7 +828,7 @@ func (c *satlabRpcServiceClient) UploadLog(ctx context.Context, in *UploadLogReq
 }
 
 func (c *satlabRpcServiceClient) DownloadLog(ctx context.Context, in *DownloadLogRequest, opts ...grpc.CallOption) (SatlabRpcService_DownloadLogClient, error) {
-	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[2], "/satlabrpcserver.SatlabRpcService/DownloadLog", opts...)
+	stream, err := c.cc.NewStream(ctx, &SatlabRpcService_ServiceDesc.Streams[3], "/satlabrpcserver.SatlabRpcService/DownloadLog", opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -914,6 +1007,11 @@ type SatlabRpcServiceServer interface {
 	GetUnassignedServos(context.Context, *GetUnassignedServosRequest) (*GetUnassignedServosResponse, error)
 	CheckDutReadiness(context.Context, *CheckDutReadinessRequest) (*CheckDutReadinessResponse, error)
 	EnrollDutFromWizard(context.Context, *EnrollDutFromWizardRequest) (*EnrollDutFromWizardResponse, error)
+	DetectDogfoodDuts(context.Context, *DetectDogfoodDutsRequest) (*DetectDogfoodDutsResponse, error)
+	ListDogfoodAndroidBranches(context.Context, *ListDogfoodAndroidBranchesRequest) (*ListDogfoodAndroidBranchesResponse, error)
+	DogfoodRecoveryImage(context.Context, *DogfoodRecoveryImageRequest) (*DogfoodRecoveryImageResponse, error)
+	PrepareDutForDogfood(*PrepareDutForDogfoodRequest, SatlabRpcService_PrepareDutForDogfoodServer) error
+	PrefetchDogfoodImage(context.Context, *PrefetchDogfoodImageRequest) (*PrefetchDogfoodImageResponse, error)
 	// get DUTs information
 	GetDutDetail(context.Context, *GetDutDetailRequest) (*GetDutDetailResponse, error)
 	ListDutTasks(context.Context, *ListDutTasksRequest) (*ListDutTasksResponse, error)
@@ -928,6 +1026,8 @@ type SatlabRpcServiceServer interface {
 	PollDeviceAuth(context.Context, *PollDeviceAuthRequest) (*PollDeviceAuthResponse, error)
 	DutWifiInfo(context.Context, *DutWifiInfoRequest) (*DutWifiInfoResponse, error)
 	SetDutWifiInfo(context.Context, *SetDutWifiInfoRequest) (*SetDutWifiInfoResponse, error)
+	FeatureFlags(context.Context, *FeatureFlagsRequest) (*FeatureFlagsResponse, error)
+	SetFeatureFlags(context.Context, *SetFeatureFlagsRequest) (*SetFeatureFlagsResponse, error)
 	// system
 	Reboot(context.Context, *RebootRequest) (*RebootResponse, error)
 	UploadLog(context.Context, *UploadLogRequest) (*UploadLogResponse, error)
@@ -1101,6 +1201,21 @@ func (UnimplementedSatlabRpcServiceServer) CheckDutReadiness(context.Context, *C
 func (UnimplementedSatlabRpcServiceServer) EnrollDutFromWizard(context.Context, *EnrollDutFromWizardRequest) (*EnrollDutFromWizardResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method EnrollDutFromWizard not implemented")
 }
+func (UnimplementedSatlabRpcServiceServer) DetectDogfoodDuts(context.Context, *DetectDogfoodDutsRequest) (*DetectDogfoodDutsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DetectDogfoodDuts not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) ListDogfoodAndroidBranches(context.Context, *ListDogfoodAndroidBranchesRequest) (*ListDogfoodAndroidBranchesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDogfoodAndroidBranches not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) DogfoodRecoveryImage(context.Context, *DogfoodRecoveryImageRequest) (*DogfoodRecoveryImageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DogfoodRecoveryImage not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) PrepareDutForDogfood(*PrepareDutForDogfoodRequest, SatlabRpcService_PrepareDutForDogfoodServer) error {
+	return status.Errorf(codes.Unimplemented, "method PrepareDutForDogfood not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) PrefetchDogfoodImage(context.Context, *PrefetchDogfoodImageRequest) (*PrefetchDogfoodImageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PrefetchDogfoodImage not implemented")
+}
 func (UnimplementedSatlabRpcServiceServer) GetDutDetail(context.Context, *GetDutDetailRequest) (*GetDutDetailResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDutDetail not implemented")
 }
@@ -1136,6 +1251,12 @@ func (UnimplementedSatlabRpcServiceServer) DutWifiInfo(context.Context, *DutWifi
 }
 func (UnimplementedSatlabRpcServiceServer) SetDutWifiInfo(context.Context, *SetDutWifiInfoRequest) (*SetDutWifiInfoResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetDutWifiInfo not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) FeatureFlags(context.Context, *FeatureFlagsRequest) (*FeatureFlagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeatureFlags not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) SetFeatureFlags(context.Context, *SetFeatureFlagsRequest) (*SetFeatureFlagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetFeatureFlags not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) Reboot(context.Context, *RebootRequest) (*RebootResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Reboot not implemented")
@@ -2077,6 +2198,99 @@ func _SatlabRpcService_EnrollDutFromWizard_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SatlabRpcService_DetectDogfoodDuts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DetectDogfoodDutsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).DetectDogfoodDuts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/DetectDogfoodDuts",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).DetectDogfoodDuts(ctx, req.(*DetectDogfoodDutsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_ListDogfoodAndroidBranches_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDogfoodAndroidBranchesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).ListDogfoodAndroidBranches(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/ListDogfoodAndroidBranches",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).ListDogfoodAndroidBranches(ctx, req.(*ListDogfoodAndroidBranchesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_DogfoodRecoveryImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DogfoodRecoveryImageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).DogfoodRecoveryImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/DogfoodRecoveryImage",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).DogfoodRecoveryImage(ctx, req.(*DogfoodRecoveryImageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_PrepareDutForDogfood_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(PrepareDutForDogfoodRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(SatlabRpcServiceServer).PrepareDutForDogfood(m, &satlabRpcServicePrepareDutForDogfoodServer{stream})
+}
+
+type SatlabRpcService_PrepareDutForDogfoodServer interface {
+	Send(*PrepareDutForDogfoodResponse) error
+	grpc.ServerStream
+}
+
+type satlabRpcServicePrepareDutForDogfoodServer struct {
+	grpc.ServerStream
+}
+
+func (x *satlabRpcServicePrepareDutForDogfoodServer) Send(m *PrepareDutForDogfoodResponse) error {
+	return x.ServerStream.SendMsg(m)
+}
+
+func _SatlabRpcService_PrefetchDogfoodImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrefetchDogfoodImageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).PrefetchDogfoodImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/PrefetchDogfoodImage",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).PrefetchDogfoodImage(ctx, req.(*PrefetchDogfoodImageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SatlabRpcService_GetDutDetail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetDutDetailRequest)
 	if err := dec(in); err != nil {
@@ -2289,6 +2503,42 @@ func _SatlabRpcService_SetDutWifiInfo_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SatlabRpcServiceServer).SetDutWifiInfo(ctx, req.(*SetDutWifiInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_FeatureFlags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FeatureFlagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).FeatureFlags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/FeatureFlags",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).FeatureFlags(ctx, req.(*FeatureFlagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_SetFeatureFlags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetFeatureFlagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).SetFeatureFlags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/SetFeatureFlags",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).SetFeatureFlags(ctx, req.(*SetFeatureFlagsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2726,6 +2976,22 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SatlabRpcService_EnrollDutFromWizard_Handler,
 		},
 		{
+			MethodName: "DetectDogfoodDuts",
+			Handler:    _SatlabRpcService_DetectDogfoodDuts_Handler,
+		},
+		{
+			MethodName: "ListDogfoodAndroidBranches",
+			Handler:    _SatlabRpcService_ListDogfoodAndroidBranches_Handler,
+		},
+		{
+			MethodName: "DogfoodRecoveryImage",
+			Handler:    _SatlabRpcService_DogfoodRecoveryImage_Handler,
+		},
+		{
+			MethodName: "PrefetchDogfoodImage",
+			Handler:    _SatlabRpcService_PrefetchDogfoodImage_Handler,
+		},
+		{
 			MethodName: "GetDutDetail",
 			Handler:    _SatlabRpcService_GetDutDetail_Handler,
 		},
@@ -2772,6 +3038,14 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetDutWifiInfo",
 			Handler:    _SatlabRpcService_SetDutWifiInfo_Handler,
+		},
+		{
+			MethodName: "FeatureFlags",
+			Handler:    _SatlabRpcService_FeatureFlags_Handler,
+		},
+		{
+			MethodName: "SetFeatureFlags",
+			Handler:    _SatlabRpcService_SetFeatureFlags_Handler,
 		},
 		{
 			MethodName: "Reboot",
@@ -2831,6 +3105,11 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "OpenCCD",
 			Handler:       _SatlabRpcService_OpenCCD_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "PrepareDutForDogfood",
+			Handler:       _SatlabRpcService_PrepareDutForDogfood_Handler,
 			ServerStreams: true,
 		},
 		{
