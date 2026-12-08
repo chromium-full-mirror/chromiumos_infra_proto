@@ -37603,6 +37603,30 @@
             }
           ],
           "name": "SetFeatureFlagsResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "branch",
+              "label": "LABEL_OPTIONAL",
+              "name": "branch",
+              "number": 1,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "IsAndroidReleaseBranchRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "isReleaseBranch",
+              "label": "LABEL_OPTIONAL",
+              "name": "is_release_branch",
+              "number": 1,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "IsAndroidReleaseBranchResponse"
         }
       ],
       "name": "satlabrpcserver/satlabrpcserver.proto",
@@ -37743,6 +37767,11 @@
               "name": "PrefetchArtifacts",
               "outputType": ".satlabrpcserver.PrefetchArtifactsResponse",
               "serverStreaming": true
+            },
+            {
+              "inputType": ".satlabrpcserver.IsAndroidReleaseBranchRequest",
+              "name": "IsAndroidReleaseBranch",
+              "outputType": ".satlabrpcserver.IsAndroidReleaseBranchResponse"
             },
             {
               "inputType": ".satlabrpcserver.ListTestEffortsRequest",

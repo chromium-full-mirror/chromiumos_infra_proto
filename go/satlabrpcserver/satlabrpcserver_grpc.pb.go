@@ -52,6 +52,7 @@ type SatlabRpcServiceClient interface {
 	ListDrive(ctx context.Context, in *ListDriveRequest, opts ...grpc.CallOption) (*ListDriveResponse, error)
 	GetXtsPins(ctx context.Context, in *GetXtsPinsRequest, opts ...grpc.CallOption) (*GetXtsPinsResponse, error)
 	PrefetchArtifacts(ctx context.Context, in *PrefetchArtifactsRequest, opts ...grpc.CallOption) (SatlabRpcService_PrefetchArtifactsClient, error)
+	IsAndroidReleaseBranch(ctx context.Context, in *IsAndroidReleaseBranchRequest, opts ...grpc.CallOption) (*IsAndroidReleaseBranchResponse, error)
 	// Autoqual
 	ListTestEfforts(ctx context.Context, in *ListTestEffortsRequest, opts ...grpc.CallOption) (*ListTestEffortsResponse, error)
 	CancelTestEffort(ctx context.Context, in *CancelTestEffortRequest, opts ...grpc.CallOption) (*CancelTestEffortResponse, error)
@@ -383,6 +384,15 @@ func (x *satlabRpcServicePrefetchArtifactsClient) Recv() (*PrefetchArtifactsResp
 		return nil, err
 	}
 	return m, nil
+}
+
+func (c *satlabRpcServiceClient) IsAndroidReleaseBranch(ctx context.Context, in *IsAndroidReleaseBranchRequest, opts ...grpc.CallOption) (*IsAndroidReleaseBranchResponse, error) {
+	out := new(IsAndroidReleaseBranchResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/IsAndroidReleaseBranch", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *satlabRpcServiceClient) ListTestEfforts(ctx context.Context, in *ListTestEffortsRequest, opts ...grpc.CallOption) (*ListTestEffortsResponse, error) {
@@ -981,6 +991,7 @@ type SatlabRpcServiceServer interface {
 	ListDrive(context.Context, *ListDriveRequest) (*ListDriveResponse, error)
 	GetXtsPins(context.Context, *GetXtsPinsRequest) (*GetXtsPinsResponse, error)
 	PrefetchArtifacts(*PrefetchArtifactsRequest, SatlabRpcService_PrefetchArtifactsServer) error
+	IsAndroidReleaseBranch(context.Context, *IsAndroidReleaseBranchRequest) (*IsAndroidReleaseBranchResponse, error)
 	// Autoqual
 	ListTestEfforts(context.Context, *ListTestEffortsRequest) (*ListTestEffortsResponse, error)
 	CancelTestEffort(context.Context, *CancelTestEffortRequest) (*CancelTestEffortResponse, error)
@@ -1131,6 +1142,9 @@ func (UnimplementedSatlabRpcServiceServer) GetXtsPins(context.Context, *GetXtsPi
 }
 func (UnimplementedSatlabRpcServiceServer) PrefetchArtifacts(*PrefetchArtifactsRequest, SatlabRpcService_PrefetchArtifactsServer) error {
 	return status.Errorf(codes.Unimplemented, "method PrefetchArtifacts not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) IsAndroidReleaseBranch(context.Context, *IsAndroidReleaseBranchRequest) (*IsAndroidReleaseBranchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method IsAndroidReleaseBranch not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) ListTestEfforts(context.Context, *ListTestEffortsRequest) (*ListTestEffortsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTestEfforts not implemented")
@@ -1779,6 +1793,24 @@ type satlabRpcServicePrefetchArtifactsServer struct {
 
 func (x *satlabRpcServicePrefetchArtifactsServer) Send(m *PrefetchArtifactsResponse) error {
 	return x.ServerStream.SendMsg(m)
+}
+
+func _SatlabRpcService_IsAndroidReleaseBranch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IsAndroidReleaseBranchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).IsAndroidReleaseBranch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/IsAndroidReleaseBranch",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).IsAndroidReleaseBranch(ctx, req.(*IsAndroidReleaseBranchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SatlabRpcService_ListTestEfforts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2886,6 +2918,10 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetXtsPins",
 			Handler:    _SatlabRpcService_GetXtsPins_Handler,
+		},
+		{
+			MethodName: "IsAndroidReleaseBranch",
+			Handler:    _SatlabRpcService_IsAndroidReleaseBranch_Handler,
 		},
 		{
 			MethodName: "ListTestEfforts",

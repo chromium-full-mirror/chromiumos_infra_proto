@@ -51,6 +51,8 @@ service SatlabRpcService {
   rpc GetXtsPins(GetXtsPinsRequest) returns (GetXtsPinsResponse);
   rpc PrefetchArtifacts(PrefetchArtifactsRequest)
       returns (stream PrefetchArtifactsResponse);
+  rpc IsAndroidReleaseBranch(IsAndroidReleaseBranchRequest)
+      returns (IsAndroidReleaseBranchResponse);
 
   // Autoqual
   rpc ListTestEfforts(ListTestEffortsRequest) returns (ListTestEffortsResponse);
@@ -1982,5 +1984,15 @@ message SetFeatureFlagsRequest {
 // NEXT_TAG = 2
 message SetFeatureFlagsResponse {
   bool chromestop_features = 1;
+}
+
+// NEXT_TAG = 2
+message IsAndroidReleaseBranchRequest {
+  string branch = 1;
+}
+
+// NEXT_TAG = 2
+message IsAndroidReleaseBranchResponse {
+  bool is_release_branch = 1;
 }
 
