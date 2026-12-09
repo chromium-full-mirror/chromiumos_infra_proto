@@ -53,6 +53,15 @@ type SatlabRpcServiceClient interface {
 	GetXtsPins(ctx context.Context, in *GetXtsPinsRequest, opts ...grpc.CallOption) (*GetXtsPinsResponse, error)
 	PrefetchArtifacts(ctx context.Context, in *PrefetchArtifactsRequest, opts ...grpc.CallOption) (SatlabRpcService_PrefetchArtifactsClient, error)
 	IsAndroidReleaseBranch(ctx context.Context, in *IsAndroidReleaseBranchRequest, opts ...grpc.CallOption) (*IsAndroidReleaseBranchResponse, error)
+	// Resolves the Android Build branch for a given build ID.
+	//
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request, missing or invalid build_id (must be an
+	//   Android build ID), or invalid target.
+	// - NOT_FOUND: no branch found for build_id.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: upstream lookup failure.
+	GetAndroidBuildBranch(ctx context.Context, in *GetAndroidBuildBranchRequest, opts ...grpc.CallOption) (*GetAndroidBuildBranchResponse, error)
 	// Autoqual
 	ListTestEfforts(ctx context.Context, in *ListTestEffortsRequest, opts ...grpc.CallOption) (*ListTestEffortsResponse, error)
 	CancelTestEffort(ctx context.Context, in *CancelTestEffortRequest, opts ...grpc.CallOption) (*CancelTestEffortResponse, error)
@@ -427,6 +436,15 @@ func (x *satlabRpcServicePrefetchArtifactsClient) Recv() (*PrefetchArtifactsResp
 func (c *satlabRpcServiceClient) IsAndroidReleaseBranch(ctx context.Context, in *IsAndroidReleaseBranchRequest, opts ...grpc.CallOption) (*IsAndroidReleaseBranchResponse, error) {
 	out := new(IsAndroidReleaseBranchResponse)
 	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/IsAndroidReleaseBranch", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) GetAndroidBuildBranch(ctx context.Context, in *GetAndroidBuildBranchRequest, opts ...grpc.CallOption) (*GetAndroidBuildBranchResponse, error) {
+	out := new(GetAndroidBuildBranchResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/GetAndroidBuildBranch", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1057,6 +1075,15 @@ type SatlabRpcServiceServer interface {
 	GetXtsPins(context.Context, *GetXtsPinsRequest) (*GetXtsPinsResponse, error)
 	PrefetchArtifacts(*PrefetchArtifactsRequest, SatlabRpcService_PrefetchArtifactsServer) error
 	IsAndroidReleaseBranch(context.Context, *IsAndroidReleaseBranchRequest) (*IsAndroidReleaseBranchResponse, error)
+	// Resolves the Android Build branch for a given build ID.
+	//
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request, missing or invalid build_id (must be an
+	//   Android build ID), or invalid target.
+	// - NOT_FOUND: no branch found for build_id.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: upstream lookup failure.
+	GetAndroidBuildBranch(context.Context, *GetAndroidBuildBranchRequest) (*GetAndroidBuildBranchResponse, error)
 	// Autoqual
 	ListTestEfforts(context.Context, *ListTestEffortsRequest) (*ListTestEffortsResponse, error)
 	CancelTestEffort(context.Context, *CancelTestEffortRequest) (*CancelTestEffortResponse, error)
@@ -1248,6 +1275,9 @@ func (UnimplementedSatlabRpcServiceServer) PrefetchArtifacts(*PrefetchArtifactsR
 }
 func (UnimplementedSatlabRpcServiceServer) IsAndroidReleaseBranch(context.Context, *IsAndroidReleaseBranchRequest) (*IsAndroidReleaseBranchResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method IsAndroidReleaseBranch not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) GetAndroidBuildBranch(context.Context, *GetAndroidBuildBranchRequest) (*GetAndroidBuildBranchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAndroidBuildBranch not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) ListTestEfforts(context.Context, *ListTestEffortsRequest) (*ListTestEffortsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTestEfforts not implemented")
@@ -1921,6 +1951,24 @@ func _SatlabRpcService_IsAndroidReleaseBranch_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SatlabRpcServiceServer).IsAndroidReleaseBranch(ctx, req.(*IsAndroidReleaseBranchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_GetAndroidBuildBranch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAndroidBuildBranchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).GetAndroidBuildBranch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/GetAndroidBuildBranch",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).GetAndroidBuildBranch(ctx, req.(*GetAndroidBuildBranchRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3088,6 +3136,10 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "IsAndroidReleaseBranch",
 			Handler:    _SatlabRpcService_IsAndroidReleaseBranch_Handler,
+		},
+		{
+			MethodName: "GetAndroidBuildBranch",
+			Handler:    _SatlabRpcService_GetAndroidBuildBranch_Handler,
 		},
 		{
 			MethodName: "ListTestEfforts",

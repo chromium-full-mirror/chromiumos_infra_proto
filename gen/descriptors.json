@@ -37892,6 +37892,27 @@
               "name": "requires_os_build",
               "number": 12,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "osTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_target",
+              "number": 13,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testBranch",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_branch",
+              "number": 14,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_target",
+              "number": 15,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "PresetView"
@@ -38069,6 +38090,37 @@
             }
           ],
           "name": "LaunchAssignmentPresetsResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "buildId",
+              "label": "LABEL_OPTIONAL",
+              "name": "build_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "target",
+              "label": "LABEL_OPTIONAL",
+              "name": "target",
+              "number": 2,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "GetAndroidBuildBranchRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "branch",
+              "label": "LABEL_OPTIONAL",
+              "name": "branch",
+              "number": 1,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "GetAndroidBuildBranchResponse"
         }
       ],
       "name": "satlabrpcserver/satlabrpcserver.proto",
@@ -38214,6 +38266,11 @@
               "inputType": ".satlabrpcserver.IsAndroidReleaseBranchRequest",
               "name": "IsAndroidReleaseBranch",
               "outputType": ".satlabrpcserver.IsAndroidReleaseBranchResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.GetAndroidBuildBranchRequest",
+              "name": "GetAndroidBuildBranch",
+              "outputType": ".satlabrpcserver.GetAndroidBuildBranchResponse"
             },
             {
               "inputType": ".satlabrpcserver.ListTestEffortsRequest",
