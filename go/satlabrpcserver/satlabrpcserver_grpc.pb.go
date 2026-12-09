@@ -119,6 +119,44 @@ type SatlabRpcServiceClient interface {
 	AbortJobs(ctx context.Context, in *AbortJobsRequest, opts ...grpc.CallOption) (*AbortJobsResponse, error)
 	// Satlab update
 	IsUpdateAvailable(ctx context.Context, in *IsUpdateAvailableRequest, opts ...grpc.CallOption) (*IsUpdateAvailableResponse, error)
+	// Presets dashboard
+	//
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request.
+	// - FAILED_PRECONDITION: the presets engine or a host service the preset
+	//   needs is not available on this host (e.g. missing credentials).
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	GetDevicePresets(ctx context.Context, in *GetDevicePresetsRequest, opts ...grpc.CallOption) (*GetDevicePresetsResponse, error)
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request or invalid request parameter (missing,
+	//   unexpected, or malformed dut_hostname, missing or invalid pool, missing
+	//   or invalid os_build (an Android build ID), missing, unexpected or invalid
+	//   test_build, unknown DUT, DUT device mismatch, or invalid run flags).
+	// - NOT_FOUND: assignment_id or preset_id not found.
+	// - FAILED_PRECONDITION: preset not launchable, violates flag policy, the
+	//   presets engine or a host service the preset needs is not available on
+	//   this host, or COMPLETED assignment without confirm_supplemental
+	//   ("supplemental confirmation required").
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	LaunchPreset(ctx context.Context, in *LaunchPresetRequest, opts ...grpc.CallOption) (*LaunchPresetResponse, error)
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request, unsupported selection, or missing or
+	//   invalid pool when at least one eligible preset would launch.
+	// - NOT_FOUND: assignment_id not found.
+	// - FAILED_PRECONDITION: the presets engine or a host service the preset
+	//   needs is not available on this host, or COMPLETED assignment without
+	//   confirm_supplemental ("supplemental confirmation required").
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	LaunchAssignmentPresets(ctx context.Context, in *LaunchAssignmentPresetsRequest, opts ...grpc.CallOption) (*LaunchAssignmentPresetsResponse, error)
 }
 
 type satlabRpcServiceClient struct {
@@ -959,6 +997,33 @@ func (c *satlabRpcServiceClient) IsUpdateAvailable(ctx context.Context, in *IsUp
 	return out, nil
 }
 
+func (c *satlabRpcServiceClient) GetDevicePresets(ctx context.Context, in *GetDevicePresetsRequest, opts ...grpc.CallOption) (*GetDevicePresetsResponse, error) {
+	out := new(GetDevicePresetsResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/GetDevicePresets", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) LaunchPreset(ctx context.Context, in *LaunchPresetRequest, opts ...grpc.CallOption) (*LaunchPresetResponse, error) {
+	out := new(LaunchPresetResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/LaunchPreset", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *satlabRpcServiceClient) LaunchAssignmentPresets(ctx context.Context, in *LaunchAssignmentPresetsRequest, opts ...grpc.CallOption) (*LaunchAssignmentPresetsResponse, error) {
+	out := new(LaunchAssignmentPresetsResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/LaunchAssignmentPresets", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SatlabRpcServiceServer is the server API for SatlabRpcService service.
 // All implementations must embed UnimplementedSatlabRpcServiceServer
 // for forward compatibility
@@ -1058,6 +1123,44 @@ type SatlabRpcServiceServer interface {
 	AbortJobs(context.Context, *AbortJobsRequest) (*AbortJobsResponse, error)
 	// Satlab update
 	IsUpdateAvailable(context.Context, *IsUpdateAvailableRequest) (*IsUpdateAvailableResponse, error)
+	// Presets dashboard
+	//
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request.
+	// - FAILED_PRECONDITION: the presets engine or a host service the preset
+	//   needs is not available on this host (e.g. missing credentials).
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	GetDevicePresets(context.Context, *GetDevicePresetsRequest) (*GetDevicePresetsResponse, error)
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request or invalid request parameter (missing,
+	//   unexpected, or malformed dut_hostname, missing or invalid pool, missing
+	//   or invalid os_build (an Android build ID), missing, unexpected or invalid
+	//   test_build, unknown DUT, DUT device mismatch, or invalid run flags).
+	// - NOT_FOUND: assignment_id or preset_id not found.
+	// - FAILED_PRECONDITION: preset not launchable, violates flag policy, the
+	//   presets engine or a host service the preset needs is not available on
+	//   this host, or COMPLETED assignment without confirm_supplemental
+	//   ("supplemental confirmation required").
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	LaunchPreset(context.Context, *LaunchPresetRequest) (*LaunchPresetResponse, error)
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request, unsupported selection, or missing or
+	//   invalid pool when at least one eligible preset would launch.
+	// - NOT_FOUND: assignment_id not found.
+	// - FAILED_PRECONDITION: the presets engine or a host service the preset
+	//   needs is not available on this host, or COMPLETED assignment without
+	//   confirm_supplemental ("supplemental confirmation required").
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	LaunchAssignmentPresets(context.Context, *LaunchAssignmentPresetsRequest) (*LaunchAssignmentPresetsResponse, error)
 	mustEmbedUnimplementedSatlabRpcServiceServer()
 }
 
@@ -1310,6 +1413,15 @@ func (UnimplementedSatlabRpcServiceServer) AbortJobs(context.Context, *AbortJobs
 }
 func (UnimplementedSatlabRpcServiceServer) IsUpdateAvailable(context.Context, *IsUpdateAvailableRequest) (*IsUpdateAvailableResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method IsUpdateAvailable not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) GetDevicePresets(context.Context, *GetDevicePresetsRequest) (*GetDevicePresetsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetDevicePresets not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) LaunchPreset(context.Context, *LaunchPresetRequest) (*LaunchPresetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LaunchPreset not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) LaunchAssignmentPresets(context.Context, *LaunchAssignmentPresetsRequest) (*LaunchAssignmentPresetsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LaunchAssignmentPresets not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) mustEmbedUnimplementedSatlabRpcServiceServer() {}
 
@@ -2812,6 +2924,60 @@ func _SatlabRpcService_IsUpdateAvailable_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SatlabRpcService_GetDevicePresets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDevicePresetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).GetDevicePresets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/GetDevicePresets",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).GetDevicePresets(ctx, req.(*GetDevicePresetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_LaunchPreset_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LaunchPresetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).LaunchPreset(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/LaunchPreset",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).LaunchPreset(ctx, req.(*LaunchPresetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SatlabRpcService_LaunchAssignmentPresets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LaunchAssignmentPresetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).LaunchAssignmentPresets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/LaunchAssignmentPresets",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).LaunchAssignmentPresets(ctx, req.(*LaunchAssignmentPresetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SatlabRpcService_ServiceDesc is the grpc.ServiceDesc for SatlabRpcService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3130,6 +3296,18 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "IsUpdateAvailable",
 			Handler:    _SatlabRpcService_IsUpdateAvailable_Handler,
+		},
+		{
+			MethodName: "GetDevicePresets",
+			Handler:    _SatlabRpcService_GetDevicePresets_Handler,
+		},
+		{
+			MethodName: "LaunchPreset",
+			Handler:    _SatlabRpcService_LaunchPreset_Handler,
+		},
+		{
+			MethodName: "LaunchAssignmentPresets",
+			Handler:    _SatlabRpcService_LaunchAssignmentPresets_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

@@ -37634,6 +37634,425 @@
             }
           ],
           "name": "IsAndroidReleaseBranchResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "forceRefresh",
+              "label": "LABEL_OPTIONAL",
+              "name": "force_refresh",
+              "number": 1,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "GetDevicePresetsRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "assignments",
+              "label": "LABEL_REPEATED",
+              "name": "assignments",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.AssignmentView"
+            },
+            {
+              "jsonName": "lastUpdatedTime",
+              "label": "LABEL_OPTIONAL",
+              "name": "last_updated_time",
+              "number": 2,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".google.protobuf.Timestamp"
+            },
+            {
+              "jsonName": "stale",
+              "label": "LABEL_OPTIONAL",
+              "name": "stale",
+              "number": 3,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "GetDevicePresetsResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "assignmentId",
+              "label": "LABEL_OPTIONAL",
+              "name": "assignment_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "displayName",
+              "label": "LABEL_OPTIONAL",
+              "name": "display_name",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "state",
+              "label": "LABEL_OPTIONAL",
+              "name": "state",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "board",
+              "label": "LABEL_OPTIONAL",
+              "name": "board",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "model",
+              "label": "LABEL_OPTIONAL",
+              "name": "model",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "cycle",
+              "label": "LABEL_OPTIONAL",
+              "name": "cycle",
+              "number": 6,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "osBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_build",
+              "number": 7,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "presets",
+              "label": "LABEL_REPEATED",
+              "name": "presets",
+              "number": 8,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.PresetView"
+            }
+          ],
+          "name": "AssignmentView"
+        },
+        {
+          "enumType": [
+            {
+              "name": "Tab",
+              "value": [
+                {
+                  "name": "TAB_UNSPECIFIED",
+                  "number": 0
+                },
+                {
+                  "name": "SUITE",
+                  "number": 1
+                },
+                {
+                  "name": "TEST",
+                  "number": 2
+                },
+                {
+                  "name": "TESTPLAN",
+                  "number": 3
+                },
+                {
+                  "name": "AVL",
+                  "number": 4
+                },
+                {
+                  "name": "LABQUAL",
+                  "number": 5
+                }
+              ]
+            },
+            {
+              "name": "TestBuild",
+              "value": [
+                {
+                  "name": "TEST_BUILD_UNSPECIFIED",
+                  "number": 0
+                },
+                {
+                  "name": "NONE",
+                  "number": 1
+                },
+                {
+                  "name": "OPTIONAL",
+                  "number": 2
+                },
+                {
+                  "name": "REQUIRED",
+                  "number": 3
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "jsonName": "presetId",
+              "label": "LABEL_OPTIONAL",
+              "name": "preset_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "presetVersion",
+              "label": "LABEL_OPTIONAL",
+              "name": "preset_version",
+              "number": 2,
+              "type": "TYPE_INT32"
+            },
+            {
+              "jsonName": "displayName",
+              "label": "LABEL_OPTIONAL",
+              "name": "display_name",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "description",
+              "label": "LABEL_OPTIONAL",
+              "name": "description",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "signoffRequired",
+              "label": "LABEL_OPTIONAL",
+              "name": "signoff_required",
+              "number": 5,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "overridden",
+              "label": "LABEL_OPTIONAL",
+              "name": "overridden",
+              "number": 6,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "launchable",
+              "label": "LABEL_OPTIONAL",
+              "name": "launchable",
+              "number": 7,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "tab",
+              "label": "LABEL_OPTIONAL",
+              "name": "tab",
+              "number": 8,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.PresetView.Tab"
+            },
+            {
+              "jsonName": "singleDut",
+              "label": "LABEL_OPTIONAL",
+              "name": "single_dut",
+              "number": 9,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "testBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_build",
+              "number": 10,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.PresetView.TestBuild"
+            },
+            {
+              "jsonName": "customizable",
+              "label": "LABEL_OPTIONAL",
+              "name": "customizable",
+              "number": 11,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "requiresOsBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "requires_os_build",
+              "number": 12,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "PresetView"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "assignmentId",
+              "label": "LABEL_OPTIONAL",
+              "name": "assignment_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "presetId",
+              "label": "LABEL_OPTIONAL",
+              "name": "preset_id",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "osBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_build",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "dutHostname",
+              "label": "LABEL_OPTIONAL",
+              "name": "dut_hostname",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_build",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "pool",
+              "label": "LABEL_OPTIONAL",
+              "name": "pool",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "confirmSupplemental",
+              "label": "LABEL_OPTIONAL",
+              "name": "confirm_supplemental",
+              "number": 7,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "LaunchPresetRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "buildLinks",
+              "label": "LABEL_REPEATED",
+              "name": "build_links",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "cliPreview",
+              "label": "LABEL_OPTIONAL",
+              "name": "cli_preview",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "presetId",
+              "label": "LABEL_OPTIONAL",
+              "name": "preset_id",
+              "number": 3,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "LaunchPresetResponse"
+        },
+        {
+          "enumType": [
+            {
+              "name": "Selection",
+              "value": [
+                {
+                  "name": "SELECTION_UNSPECIFIED",
+                  "number": 0
+                },
+                {
+                  "name": "ALL",
+                  "number": 1
+                },
+                {
+                  "name": "PENDING_AND_INCOMPLETE",
+                  "number": 2
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "jsonName": "assignmentId",
+              "label": "LABEL_OPTIONAL",
+              "name": "assignment_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "selection",
+              "label": "LABEL_OPTIONAL",
+              "name": "selection",
+              "number": 2,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.LaunchAssignmentPresetsRequest.Selection"
+            },
+            {
+              "jsonName": "osBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_build",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "confirmSupplemental",
+              "label": "LABEL_OPTIONAL",
+              "name": "confirm_supplemental",
+              "number": 4,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "pool",
+              "label": "LABEL_OPTIONAL",
+              "name": "pool",
+              "number": 5,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "presetIds",
+              "label": "LABEL_REPEATED",
+              "name": "preset_ids",
+              "number": 6,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "LaunchAssignmentPresetsRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "results",
+              "label": "LABEL_REPEATED",
+              "name": "results",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.LaunchPresetResponse"
+            },
+            {
+              "jsonName": "errors",
+              "label": "LABEL_REPEATED",
+              "name": "errors",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "skippedPresetIds",
+              "label": "LABEL_REPEATED",
+              "name": "skipped_preset_ids",
+              "number": 3,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "LaunchAssignmentPresetsResponse"
         }
       ],
       "name": "satlabrpcserver/satlabrpcserver.proto",
@@ -38069,6 +38488,21 @@
               "inputType": ".satlabrpcserver.IsUpdateAvailableRequest",
               "name": "IsUpdateAvailable",
               "outputType": ".satlabrpcserver.IsUpdateAvailableResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.GetDevicePresetsRequest",
+              "name": "GetDevicePresets",
+              "outputType": ".satlabrpcserver.GetDevicePresetsResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.LaunchPresetRequest",
+              "name": "LaunchPreset",
+              "outputType": ".satlabrpcserver.LaunchPresetResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.LaunchAssignmentPresetsRequest",
+              "name": "LaunchAssignmentPresets",
+              "outputType": ".satlabrpcserver.LaunchAssignmentPresetsResponse"
             }
           ],
           "name": "SatlabRpcService"
