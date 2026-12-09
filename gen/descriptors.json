@@ -31314,6 +31314,14 @@
                   "name": "skip_provisioning",
                   "number": 28,
                   "type": "TYPE_BOOL"
+                },
+                {
+                  "jsonName": "firmwareProvision",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "firmware_provision",
+                  "number": 29,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".chromiumos.test.api.FirmwareProvisionSpec"
                 }
               ],
               "name": "Params",
@@ -47320,6 +47328,14 @@
               "number": 29,
               "type": "TYPE_MESSAGE",
               "typeName": ".testplans.SchedulerConfig.DDDOptions"
+            },
+            {
+              "jsonName": "firmwareProvision",
+              "label": "LABEL_OPTIONAL",
+              "name": "firmware_provision",
+              "number": 30,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".chromiumos.test.api.FirmwareProvisionSpec"
             }
           ],
           "name": "SchedulerConfig",

@@ -23,7 +23,7 @@ option go_package = "go.chromium.org/chromiumos/infra/proto/go/test_platform";
 message Request {
   // Params defines parameters that apply to an entire Request.
   //
-  // NEXT_TAG: 26
+  // NEXT_TAG: 30
   message Params {
     // HardwareAttributes defines the hardware-bound characteristics
     // of the devices to run tests on.
@@ -341,6 +341,11 @@ message Request {
 
     // Skip provisioning if true.
     bool skip_provisioning = 28;
+
+    // Direct cros-fw-provision spec replacing firmware-filter. Presence
+    // enables cros-fw-provision (including when empty, which flashes
+    // OS-bundled pinned firmware); ignored when skip_provisioning is true.
+    chromiumos.test.api.FirmwareProvisionSpec firmware_provision = 29;
   }
 
   Params params = 1;

@@ -77,7 +77,7 @@ enum ExperimentFlags {
 
 // Most fields are the same as suite_scheduler.ini just better organized.
 // The entries will be used to generate a suite_scheduler.ini in starlark
-// scripts. next: 23
+// scripts. next: 31
 message SchedulerConfig {
   // Name of the config. Needs to be unique.
   string name = 1;
@@ -381,6 +381,12 @@ message SchedulerConfig {
     string ddd_variant_category = 1;
   }
   DDDOptions ddd_options = 29;
+
+  // Direct cros-fw-provision spec replacing firmware-filter. Presence
+  // enables cros-fw-provision (including when empty, which flashes
+  // OS-bundled pinned firmware), so leave unset when firmware provisioning is
+  // not wanted; ignored when skip_provision is true.
+  chromiumos.test.api.FirmwareProvisionSpec firmware_provision = 30;
 }
 
 // A proto to contain all the configs.
