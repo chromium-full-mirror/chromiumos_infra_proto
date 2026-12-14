@@ -37921,6 +37921,13 @@
               "name": "test_target",
               "number": 15,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "firmwareVersion",
+              "label": "LABEL_OPTIONAL",
+              "name": "firmware_version",
+              "number": 16,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "PresetView"
@@ -37975,6 +37982,13 @@
               "name": "confirm_supplemental",
               "number": 7,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "firmwareVersion",
+              "label": "LABEL_OPTIONAL",
+              "name": "firmware_version",
+              "number": 8,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "LaunchPresetRequest"
