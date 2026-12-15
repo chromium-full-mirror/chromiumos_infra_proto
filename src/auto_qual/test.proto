@@ -46,11 +46,26 @@ message AndroidTestPlatformTest {
     // through a SubPlan (see use_subplan).
     RETRY_MODE_UNSPECIFIED = 0;
     // For suites too large to track per test, such as CTS dEQP (about 2.9M
-    // test cases). Auto-Qual counts passed tests instead of storing them,
-    // and re-runs each shard that is incomplete or has unwaived failures as
-    // a whole shard: same build, config and shard count, selected with
+    // test cases). Auto-Qual counts passed and skipped tests instead of storing
+    // them, and re-runs each shard that is incomplete or has unwaived failures
+    // as a whole shard: same build, config and shard count, selected with
     // static_shard_list, and no filters.
     RETRY_MODE_SHARD = 1;
+    // For large multi-module suites, such as full CTS (about 250K-300K test
+    // cases across about 1,200 modules), that exceed per-test tracking and
+    // exclusion limits while remaining much smaller per module than per shard
+    // (b/591918249). Like RETRY_MODE_SHARD, Auto-Qual aggregates passed and
+    // skipped test cases as counts instead of tracking every passing case
+    // individually. Once a module completes on healthy shards with all tests at
+    // terminal verdicts (passed, skipped, waived, or exhausted failures, with
+    // no incomplete or retrying unwaived failures), Auto-Qual records its
+    // module name (preserving any parameter suffix such as
+    // CtsFooTestCases[instant], without an ABI prefix, so it excludes all
+    // active ABIs for that module and targets single-ABI suite configs; bare
+    // base names are held back while any parameterized sibling remains blocked)
+    // in exclude_names and re-runs remaining modules via standard
+    // exclusions-only SubPlan/filter retries with retry shard shrinking.
+    RETRY_MODE_MODULE = 2;
   }
 
   // The name of the ATP config file, e.g., "dts_firmware_ap_stable".
@@ -71,9 +86,12 @@ message AndroidTestPlatformTest {
   // (--collect-tests-only) run for this ATP test suite (b/567677738).
   bool skip_test_enumeration = 4;
 
-  // How Auto-Qual re-runs this suite. Unset keeps today's behavior. When
-  // set, it takes precedence over an effort-level use_subplan override
-  // (ModelTestEffortConfig.TestPlan.use_subplan).
+  // How Auto-Qual re-runs this suite. Unset keeps today's behavior.
+  // RETRY_MODE_SHARD disables use_subplan and takes precedence over an
+  // effort-level use_subplan override
+  // (ModelTestEffortConfig.TestPlan.use_subplan). RETRY_MODE_MODULE uses
+  // exclusions and honors both this test-plan use_subplan field and the
+  // effort-level ModelTestEffortConfig.TestPlan.use_subplan override.
   RetryMode retry_mode = 5;
 }
 

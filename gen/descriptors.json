@@ -11908,6 +11908,10 @@
                 {
                   "name": "RETRY_MODE_SHARD",
                   "number": 1
+                },
+                {
+                  "name": "RETRY_MODE_MODULE",
+                  "number": 2
                 }
               ]
             }
