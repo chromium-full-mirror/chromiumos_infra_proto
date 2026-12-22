@@ -32189,6 +32189,23 @@
               "number": 5
             }
           ]
+        },
+        {
+          "name": "TestSource",
+          "value": [
+            {
+              "name": "TEST_SOURCE_UNSPECIFIED",
+              "number": 0
+            },
+            {
+              "name": "TEST_SOURCE_ANDROID_BUILD",
+              "number": 1
+            },
+            {
+              "name": "TEST_SOURCE_DRIVE_ARCHIVE",
+              "number": 2
+            }
+          ]
         }
       ],
       "messageType": [
@@ -35423,6 +35440,13 @@
               "name": "branch",
               "number": 1,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testSuitesOnly",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_suites_only",
+              "number": 2,
+              "type": "TYPE_BOOL"
             }
           ],
           "name": "ListAndroidTargetsRequest"
@@ -38021,6 +38045,21 @@
               "name": "firmware_version",
               "number": 8,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_target",
+              "number": 9,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testSource",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_source",
+              "number": 10,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.TestSource"
             }
           ],
           "name": "LaunchPresetRequest"
@@ -38173,6 +38212,21 @@
               "name": "test_build",
               "number": 1,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_target",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testSource",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_source",
+              "number": 3,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.TestSource"
             }
           ],
           "name": "TestBuildOverride"
@@ -38305,9 +38359,45 @@
               "oneofIndex": 0,
               "type": "TYPE_MESSAGE",
               "typeName": ".satlabrpcserver.DriveArchiveInput"
+            },
+            {
+              "jsonName": "alternativeInputs",
+              "label": "LABEL_REPEATED",
+              "name": "alternative_inputs",
+              "number": 9,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.TestBuildInput"
             }
           ],
           "name": "PresetTestBuildResolution",
+          "oneofDecl": [
+            {
+              "name": "input"
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "jsonName": "androidBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_build",
+              "number": 1,
+              "oneofIndex": 0,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.AndroidBuildInput"
+            },
+            {
+              "jsonName": "driveArchive",
+              "label": "LABEL_OPTIONAL",
+              "name": "drive_archive",
+              "number": 2,
+              "oneofIndex": 0,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.DriveArchiveInput"
+            }
+          ],
+          "name": "TestBuildInput",
           "oneofDecl": [
             {
               "name": "input"
@@ -38415,6 +38505,20 @@
               "name": "branch_locked",
               "number": 4,
               "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "targetSelectable",
+              "label": "LABEL_OPTIONAL",
+              "name": "target_selectable",
+              "number": 5,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "defaultTarget",
+              "label": "LABEL_OPTIONAL",
+              "name": "default_target",
+              "number": 6,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "AndroidBuildInput"

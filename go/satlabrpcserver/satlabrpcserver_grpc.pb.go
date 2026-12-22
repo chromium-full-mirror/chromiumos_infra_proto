@@ -143,7 +143,9 @@ type SatlabRpcServiceClient interface {
 	// - INVALID_ARGUMENT: nil request or invalid request parameter (missing,
 	//   unexpected, or malformed dut_hostname, missing or invalid pool, missing
 	//   or invalid os_build (an Android build ID), missing, unexpected or invalid
-	//   test_build, unexpected or invalid firmware_version, unknown DUT, DUT
+	//   test_build (including a source that is not offered), missing,
+	//   unexpected or invalid test_target, unexpected or mismatched
+	//   test_source, unexpected or invalid firmware_version, unknown DUT, DUT
 	//   device mismatch, or invalid run flags).
 	// - NOT_FOUND: assignment_id or preset_id not found.
 	// - FAILED_PRECONDITION: preset not launchable, violates flag policy, the
@@ -1192,7 +1194,9 @@ type SatlabRpcServiceServer interface {
 	// - INVALID_ARGUMENT: nil request or invalid request parameter (missing,
 	//   unexpected, or malformed dut_hostname, missing or invalid pool, missing
 	//   or invalid os_build (an Android build ID), missing, unexpected or invalid
-	//   test_build, unexpected or invalid firmware_version, unknown DUT, DUT
+	//   test_build (including a source that is not offered), missing,
+	//   unexpected or invalid test_target, unexpected or mismatched
+	//   test_source, unexpected or invalid firmware_version, unknown DUT, DUT
 	//   device mismatch, or invalid run flags).
 	// - NOT_FOUND: assignment_id or preset_id not found.
 	// - FAILED_PRECONDITION: preset not launchable, violates flag policy, the
