@@ -38047,6 +38047,20 @@
               "name": "preset_id",
               "number": 3,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "resolvedTestBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "resolved_test_build",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "resolvedTestBuildName",
+              "label": "LABEL_OPTIONAL",
+              "name": "resolved_test_build_name",
+              "number": 5,
+              "type": "TYPE_STRING"
             }
           ],
           "name": "LaunchPresetResponse"
@@ -38114,9 +38128,54 @@
               "name": "preset_ids",
               "number": 6,
               "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "testBuildOverrides",
+              "label": "LABEL_REPEATED",
+              "name": "test_build_overrides",
+              "number": 7,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.LaunchAssignmentPresetsRequest.TestBuildOverridesEntry"
             }
           ],
-          "name": "LaunchAssignmentPresetsRequest"
+          "name": "LaunchAssignmentPresetsRequest",
+          "nestedType": [
+            {
+              "field": [
+                {
+                  "jsonName": "key",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "key",
+                  "number": 1,
+                  "type": "TYPE_STRING"
+                },
+                {
+                  "jsonName": "value",
+                  "label": "LABEL_OPTIONAL",
+                  "name": "value",
+                  "number": 2,
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".satlabrpcserver.TestBuildOverride"
+                }
+              ],
+              "name": "TestBuildOverridesEntry",
+              "options": {
+                "mapEntry": true
+              }
+            }
+          ]
+        },
+        {
+          "field": [
+            {
+              "jsonName": "testBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "test_build",
+              "number": 1,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "TestBuildOverride"
         },
         {
           "field": [
@@ -38144,6 +38203,241 @@
             }
           ],
           "name": "LaunchAssignmentPresetsResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "assignmentId",
+              "label": "LABEL_OPTIONAL",
+              "name": "assignment_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "presetIds",
+              "label": "LABEL_REPEATED",
+              "name": "preset_ids",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "osBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "os_build",
+              "number": 3,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "ResolvePresetTestBuildsRequest"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "items",
+              "label": "LABEL_REPEATED",
+              "name": "items",
+              "number": 1,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.PresetTestBuildResolution"
+            }
+          ],
+          "name": "ResolvePresetTestBuildsResponse"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "presetId",
+              "label": "LABEL_OPTIONAL",
+              "name": "preset_id",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "suite",
+              "label": "LABEL_OPTIONAL",
+              "name": "suite",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "defaultBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "default_build",
+              "number": 3,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.ResolvedTestBuild"
+            },
+            {
+              "jsonName": "required",
+              "label": "LABEL_OPTIONAL",
+              "name": "required",
+              "number": 4,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "allowOverride",
+              "label": "LABEL_OPTIONAL",
+              "name": "allow_override",
+              "number": 5,
+              "type": "TYPE_BOOL"
+            },
+            {
+              "jsonName": "warnings",
+              "label": "LABEL_REPEATED",
+              "name": "warnings",
+              "number": 6,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "androidBuild",
+              "label": "LABEL_OPTIONAL",
+              "name": "android_build",
+              "number": 7,
+              "oneofIndex": 0,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.AndroidBuildInput"
+            },
+            {
+              "jsonName": "driveArchive",
+              "label": "LABEL_OPTIONAL",
+              "name": "drive_archive",
+              "number": 8,
+              "oneofIndex": 0,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.DriveArchiveInput"
+            }
+          ],
+          "name": "PresetTestBuildResolution",
+          "oneofDecl": [
+            {
+              "name": "input"
+            }
+          ]
+        },
+        {
+          "enumType": [
+            {
+              "name": "Source",
+              "value": [
+                {
+                  "name": "SOURCE_UNSPECIFIED",
+                  "number": 0
+                },
+                {
+                  "name": "NONE",
+                  "number": 1
+                },
+                {
+                  "name": "PINNED",
+                  "number": 2
+                },
+                {
+                  "name": "PINNED_MULTI_ARCH",
+                  "number": 3
+                },
+                {
+                  "name": "TEST_BRANCH",
+                  "number": 4
+                },
+                {
+                  "name": "OS_BUILD",
+                  "number": 5
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "jsonName": "source",
+              "label": "LABEL_OPTIONAL",
+              "name": "source",
+              "number": 1,
+              "type": "TYPE_ENUM",
+              "typeName": ".satlabrpcserver.ResolvedTestBuild.Source"
+            },
+            {
+              "jsonName": "buildId",
+              "label": "LABEL_OPTIONAL",
+              "name": "build_id",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "displayName",
+              "label": "LABEL_OPTIONAL",
+              "name": "display_name",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "device",
+              "label": "LABEL_OPTIONAL",
+              "name": "device",
+              "number": 4,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "branch",
+              "label": "LABEL_OPTIONAL",
+              "name": "branch",
+              "number": 5,
+              "type": "TYPE_STRING"
+            }
+          ],
+          "name": "ResolvedTestBuild"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "targets",
+              "label": "LABEL_REPEATED",
+              "name": "targets",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "branchLookupTargets",
+              "label": "LABEL_REPEATED",
+              "name": "branch_lookup_targets",
+              "number": 2,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "defaultBranch",
+              "label": "LABEL_OPTIONAL",
+              "name": "default_branch",
+              "number": 3,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "branchLocked",
+              "label": "LABEL_OPTIONAL",
+              "name": "branch_locked",
+              "number": 4,
+              "type": "TYPE_BOOL"
+            }
+          ],
+          "name": "AndroidBuildInput"
+        },
+        {
+          "field": [
+            {
+              "jsonName": "driveType",
+              "label": "LABEL_OPTIONAL",
+              "name": "drive_type",
+              "number": 1,
+              "type": "TYPE_STRING"
+            },
+            {
+              "jsonName": "pinnedVariants",
+              "label": "LABEL_REPEATED",
+              "name": "pinned_variants",
+              "number": 2,
+              "type": "TYPE_MESSAGE",
+              "typeName": ".satlabrpcserver.XtsPinVariant"
+            }
+          ],
+          "name": "DriveArchiveInput"
         },
         {
           "field": [
@@ -38630,6 +38924,11 @@
               "inputType": ".satlabrpcserver.LaunchAssignmentPresetsRequest",
               "name": "LaunchAssignmentPresets",
               "outputType": ".satlabrpcserver.LaunchAssignmentPresetsResponse"
+            },
+            {
+              "inputType": ".satlabrpcserver.ResolvePresetTestBuildsRequest",
+              "name": "ResolvePresetTestBuilds",
+              "outputType": ".satlabrpcserver.ResolvePresetTestBuildsResponse"
             }
           ],
           "name": "SatlabRpcService"

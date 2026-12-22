@@ -167,6 +167,23 @@ type SatlabRpcServiceClient interface {
 	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
 	// - INTERNAL: unexpected internal failure.
 	LaunchAssignmentPresets(ctx context.Context, in *LaunchAssignmentPresetsRequest, opts ...grpc.CallOption) (*LaunchAssignmentPresetsResponse, error)
+	// Resolves the effective default test build, requirement state, and input
+	// configuration for presets of an assignment against the given os_build.
+	// Non-blocking per-preset lookup failures (such as pin or branch lookup
+	// errors) are returned in PresetTestBuildResolution.warnings rather than
+	// failing the RPC.
+	//
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request, missing assignment_id, empty preset_id, or
+	//   invalid os_build (an Android build ID).
+	// - NOT_FOUND: assignment_id or a requested preset_id not found.
+	// - FAILED_PRECONDITION: the presets engine or a host service the preset
+	//   needs is not available on this host (e.g. missing credentials).
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	ResolvePresetTestBuilds(ctx context.Context, in *ResolvePresetTestBuildsRequest, opts ...grpc.CallOption) (*ResolvePresetTestBuildsResponse, error)
 }
 
 type satlabRpcServiceClient struct {
@@ -1043,6 +1060,15 @@ func (c *satlabRpcServiceClient) LaunchAssignmentPresets(ctx context.Context, in
 	return out, nil
 }
 
+func (c *satlabRpcServiceClient) ResolvePresetTestBuilds(ctx context.Context, in *ResolvePresetTestBuildsRequest, opts ...grpc.CallOption) (*ResolvePresetTestBuildsResponse, error) {
+	out := new(ResolvePresetTestBuildsResponse)
+	err := c.cc.Invoke(ctx, "/satlabrpcserver.SatlabRpcService/ResolvePresetTestBuilds", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SatlabRpcServiceServer is the server API for SatlabRpcService service.
 // All implementations must embed UnimplementedSatlabRpcServiceServer
 // for forward compatibility
@@ -1190,6 +1216,23 @@ type SatlabRpcServiceServer interface {
 	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
 	// - INTERNAL: unexpected internal failure.
 	LaunchAssignmentPresets(context.Context, *LaunchAssignmentPresetsRequest) (*LaunchAssignmentPresetsResponse, error)
+	// Resolves the effective default test build, requirement state, and input
+	// configuration for presets of an assignment against the given os_build.
+	// Non-blocking per-preset lookup failures (such as pin or branch lookup
+	// errors) are returned in PresetTestBuildResolution.warnings rather than
+	// failing the RPC.
+	//
+	// Status codes:
+	// - INVALID_ARGUMENT: nil request, missing assignment_id, empty preset_id, or
+	//   invalid os_build (an Android build ID).
+	// - NOT_FOUND: assignment_id or a requested preset_id not found.
+	// - FAILED_PRECONDITION: the presets engine or a host service the preset
+	//   needs is not available on this host (e.g. missing credentials).
+	// - UNAVAILABLE: assignments could not be fetched and no cached copy is
+	//   available.
+	// - CANCELLED / DEADLINE_EXCEEDED: caller context cancelled or timed out.
+	// - INTERNAL: unexpected internal failure.
+	ResolvePresetTestBuilds(context.Context, *ResolvePresetTestBuildsRequest) (*ResolvePresetTestBuildsResponse, error)
 	mustEmbedUnimplementedSatlabRpcServiceServer()
 }
 
@@ -1454,6 +1497,9 @@ func (UnimplementedSatlabRpcServiceServer) LaunchPreset(context.Context, *Launch
 }
 func (UnimplementedSatlabRpcServiceServer) LaunchAssignmentPresets(context.Context, *LaunchAssignmentPresetsRequest) (*LaunchAssignmentPresetsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LaunchAssignmentPresets not implemented")
+}
+func (UnimplementedSatlabRpcServiceServer) ResolvePresetTestBuilds(context.Context, *ResolvePresetTestBuildsRequest) (*ResolvePresetTestBuildsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ResolvePresetTestBuilds not implemented")
 }
 func (UnimplementedSatlabRpcServiceServer) mustEmbedUnimplementedSatlabRpcServiceServer() {}
 
@@ -3028,6 +3074,24 @@ func _SatlabRpcService_LaunchAssignmentPresets_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SatlabRpcService_ResolvePresetTestBuilds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolvePresetTestBuildsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SatlabRpcServiceServer).ResolvePresetTestBuilds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/satlabrpcserver.SatlabRpcService/ResolvePresetTestBuilds",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SatlabRpcServiceServer).ResolvePresetTestBuilds(ctx, req.(*ResolvePresetTestBuildsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SatlabRpcService_ServiceDesc is the grpc.ServiceDesc for SatlabRpcService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -3362,6 +3426,10 @@ var SatlabRpcService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LaunchAssignmentPresets",
 			Handler:    _SatlabRpcService_LaunchAssignmentPresets_Handler,
+		},
+		{
+			MethodName: "ResolvePresetTestBuilds",
+			Handler:    _SatlabRpcService_ResolvePresetTestBuilds_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{
